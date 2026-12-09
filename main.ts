@@ -13,7 +13,7 @@ if (points.length < 1 || points.length > 280) {
 }
 for (const ch of STORY) {
   const n = ch.codePointAt(0) as number;
-  if ((n < 32 && n !== 10) || n === 127) {
+  if (n < 32 || n === 127) {
     throw new Error("control character in story");
   }
 }
